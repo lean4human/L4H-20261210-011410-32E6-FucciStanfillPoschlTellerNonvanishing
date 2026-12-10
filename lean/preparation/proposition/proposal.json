@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p,q$ be positive coprime integers with $p<q$, and let $\\beta\\in(0,\\pi)\\setminus\\{\\pi/2\\}$.",
+      "id": "parameter-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ p q : ℕ, 0 < p → p < q → Nat.Coprime p q →\n  ∀ beta : ℝ, beta ∈ Set.Ioo 0 Real.pi → beta ≠ Real.pi/2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the coefficient convention of Appendix B for $\\mu=0$ and $\\nu=p/q$. Let $B_n$ be the Bernoulli numbers. In (B.5) use the generalized Bernoulli polynomials and the generalized binomial coefficient $\\binom{a}{k}=a(a-1)\\cdots(a-k+1)/k!$, with $\\binom{a}{0}=1$. The power series $t/(e^t-1)$ has constant coefficient $1$.\n\n$$\n\\left(\\frac{t}{e^t-1}\\right)^a e^{ut}\n=\\sum_{n\\ge0}B_n^{(a)}(u)\\frac{t^n}{n!},\n\\qquad\nG_k(u,y)=\\binom{u-y}{k} B_k^{(u-y+1)}(u).\n$$",
+      "id": "bernoulli-and-gamma-ratio-coefficients",
+      "lean_fragment": "noncomputable def FucciStanfill.bernoulliPower (a : ℝ) : PowerSeries ℝ :=\n  PowerSeries.mk fun n => ∑ k ∈ Finset.range (n + 1),\n    ((descPochhammer ℝ k).eval a / (k.factorial : ℝ)) *\n      PowerSeries.coeff n ((bernoulliPowerSeries ℝ - 1) ^ k)\n\n/-- Generating series for the generalized Bernoulli polynomials in (B.5). -/\nnoncomputable def FucciStanfill.generalizedBernoulliSeries (a x : ℝ) : PowerSeries ℝ :=\n  FucciStanfill.bernoulliPower a * PowerSeries.rescale x (PowerSeries.exp ℝ)\n\nnoncomputable def FucciStanfill.generalizedBernoulli (n : ℕ) (a x : ℝ) : ℝ :=\n  (n.factorial : ℝ) * PowerSeries.coeff n (FucciStanfill.generalizedBernoulliSeries a x)\n\nnoncomputable def FucciStanfill.C (m : ℕ) (y : ℝ) : ℂ :=\n  ∑ j ∈ Finset.range m, ((2*m-1).choose (2*j) : ℂ) *\n    (2^(2*m) * (y : ℂ)^(2*j) / (m-j : ℕ)) * (bernoulli (2*(m-j)) : ℂ)\n\nnoncomputable def FucciStanfill.E (k : ℕ) (y : ℝ) : ℂ :=\n  2*(2*(y : ℂ))^(2*k-1) - (2*(y : ℂ))^(2*k) / (k : ℂ) - FucciStanfill.C k y\n\nnoncomputable def FucciStanfill.G (k : ℕ) (x y : ℝ) : ℂ :=\n  (((descPochhammer ℝ k).eval (x-y) / (k.factorial : ℝ)) * FucciStanfill.generalizedBernoulli k (x-y+1) x : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $m,k\\ge1$, use (B.14) and (B.17).\n\n$$\nC_m(y)=\\sum_{h=0}^{m-1}\\binom{2m-1}{2h}\n  \\frac{2^{2m}y^{2h}}{m-h}B_{2(m-h)},\n\\qquad\nE_k(y)=2(2y)^{2k-1}-\\frac{(2y)^{2k}}{k}-C_k(y).\n$$",
+      "id": "ordinary-bernoulli-c-and-e",
+      "lean_fragment": "noncomputable def FucciStanfill.C (m : ℕ) (y : ℝ) : ℂ :=\n  ∑ j ∈ Finset.range m, ((2*m-1).choose (2*j) : ℂ) *\n    (2^(2*m) * (y : ℂ)^(2*j) / (m-j : ℕ)) * (bernoulli (2*(m-j)) : ℂ)\n\nnoncomputable def FucciStanfill.E (k : ℕ) (y : ℝ) : ℂ :=\n  2*(2*(y : ℂ))^(2*k-1) - (2*(y : ℂ))^(2*k) / (k : ℂ) - FucciStanfill.C k y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "With an indeterminate $T$, use (B.19)–(B.20) to define the following polynomials.\n\n$$\n\\mathcal E_0(y;T)=1,\\qquad\n\\mathcal E_j(y;T)=\\tfrac12 E_j(y)T\\quad(j\\ge1),\n$$\n\n$$\n\\mathcal P_0(y;T)=1,\\qquad\n\\mathcal P_k(y;T)=\\sum_{j=0}^{k}4^{k-j}\\mathcal E_j(y;T)G_{2(k-j)}(1-y,y)\n\\quad(k\\ge1).\n$$",
+      "id": "polynomials-in-t",
+      "lean_fragment": "noncomputable def FucciStanfill.scriptE (j : ℕ) (y : ℝ) : Polynomial ℂ :=\n  if j = 0 then 1 else Polynomial.C (FucciStanfill.E j y / 2) * Polynomial.X\n\nnoncomputable def FucciStanfill.P (k : ℕ) (y : ℝ) : Polynomial ℂ :=\n  if k = 0 then 1 else ∑ j ∈ Finset.range (k+1),\n    4^(k-j) * FucciStanfill.scriptE j y * Polynomial.C (FucciStanfill.G (2*(k-j)) (1-y) y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $y_\\pm=(1\\pm\\nu)/2$. The recurrence (B.24)–(B.26) gives the polynomials $\\Omega_k$ in $T$.\n\n$$\n\\Omega_0=\\frac{2^{2\\nu-1}\\Gamma(1+\\nu)}{\\Gamma(-\\nu)}\\cot(\\beta)e^{i\\pi\\nu},\n\\qquad\n\\Omega_k=\\Omega_0\\mathcal P_k(y_+;T)-\n  \\sum_{l=0}^{k-1}\\mathcal P_{k-l}(y_-;T)\\Omega_l\\quad(k\\ge1).\n$$",
+      "id": "omega-recurrence",
+      "lean_fragment": "noncomputable def FucciStanfill.Omega0 (nu beta : ℝ) : ℂ :=\n  (Real.rpow 2 (2*nu-1) : ℂ) * Complex.Gamma (1+(nu : ℂ)) /\n    Complex.Gamma (-(nu : ℂ)) * (Real.cot beta : ℂ) *\n    Complex.exp (Complex.I * (Real.pi : ℂ) * (nu : ℂ))\n\nnoncomputable def FucciStanfill.Pbar (nu beta : ℝ) (k : ℕ) : Polynomial ℂ :=\n  Polynomial.C (FucciStanfill.Omega0 nu beta) * FucciStanfill.P k ((1+nu)/2)\n\nnoncomputable def FucciStanfill.Omega (nu beta : ℝ) : ℕ → Polynomial ℂ\n  | 0 => Polynomial.C (FucciStanfill.Omega0 nu beta)\n  | k+1 => FucciStanfill.Pbar nu beta (k+1) - ∑ l : Fin (k+1),\n      FucciStanfill.P (k+1-l.val) ((1-nu)/2) * FucciStanfill.Omega nu beta l.val\ntermination_by k => k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take the formal logarithm in $\\mathbb C[T][[x]]$ with $x=z^{-1/q}$ as in (B.32) and (B.39). Coefficient extraction gives\n\n$$\n\\mathcal S_m=[x^{m+p}]\\log\\left(1+\\sum_{k\\ge0}\\Omega_kx^{p+kq}\\right),\n\\qquad\ng_{m,j}(p/q,\\beta)=[T^j]\\mathcal S_m.\n$$",
+      "id": "formal-logarithm-and-extraction",
+      "lean_fragment": "noncomputable def FucciStanfill.sparseSeries {R : Type*} [Semiring R] (p q : ℕ) (A : ℕ → R) : PowerSeries R :=\n  by\n    classical\n    exact PowerSeries.mk fun d => if h : ∃ k, d = p+k*q then A h.choose else 0\n\nnoncomputable def FucciStanfill.W (p q : ℕ) (beta : ℝ) : PowerSeries (Polynomial ℂ) :=\n  FucciStanfill.sparseSeries p q (FucciStanfill.Omega ((p : ℝ)/q) beta)\n\nnoncomputable def FucciStanfill.logOnePlus (w : PowerSeries (Polynomial ℂ)) : PowerSeries (Polynomial ℂ) :=\n  PowerSeries.mk fun d => ∑ n ∈ Finset.Icc 1 d,\n    (((-1 : ℂ)^(n+1)/(n : ℂ)) • PowerSeries.coeff d (w^n))\n\n/-- The coefficient of degree m+p in the formal logarithm (B.32), (B.39). -/\nnoncomputable def FucciStanfill.S (p q : ℕ) (beta : ℝ) (m : ℕ) : Polynomial ℂ :=\n  PowerSeries.coeff (m+p) (FucciStanfill.logOnePlus (FucciStanfill.W p q beta))\n\nnoncomputable def FucciStanfill.g (p q : ℕ) (beta : ℝ) (m j : ℕ) : ℂ := (FucciStanfill.S p q beta m).coeff j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In (B.48), the role of $T$ is played by the factor below. The resulting coefficients are independent of $\\alpha$ and $z$.\n\n$$\nT=\\frac{\\sin(\\alpha)}{-\\cos(\\alpha)+\\sin(\\alpha)\n \\bigl(\\gamma_E+\\ln(z^{1/2})-\\ln 2-i\\pi/2\\bigr)}.\n$$",
+      "id": "logarithmic-factor-and-coefficient-independence",
+      "lean_fragment": "noncomputable def FucciStanfill.S (p q : ℕ) (beta : ℝ) (m : ℕ) : Polynomial ℂ :=\n  PowerSeries.coeff (m+p) (FucciStanfill.logOnePlus (FucciStanfill.W p q beta))\n\nnoncomputable def FucciStanfill.g (p q : ℕ) (beta : ℝ) (m j : ℕ) : ℂ := (FucciStanfill.S p q beta m).coeff j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The general defining equations (B.14), (B.17), and (B.19)–(B.20) fix the convention used here. The displayed $T$ coefficient in the low-order example $\\mathcal P_1$ of (B.21) exceeds the coefficient from the defining equations by $2/3$.",
+      "id": "defining-convention",
+      "lean_fragment": "noncomputable def FucciStanfill.C (m : ℕ) (y : ℝ) : ℂ :=\n  ∑ j ∈ Finset.range m, ((2*m-1).choose (2*j) : ℂ) *\n    (2^(2*m) * (y : ℂ)^(2*j) / (m-j : ℕ)) * (bernoulli (2*(m-j)) : ℂ)\n\nnoncomputable def FucciStanfill.E (k : ℕ) (y : ℝ) : ℂ :=\n  2*(2*(y : ℂ))^(2*k-1) - (2*(y : ℂ))^(2*k) / (k : ℂ) - FucciStanfill.C k y\n\nnoncomputable def FucciStanfill.G (k : ℕ) (x y : ℝ) : ℂ :=\n  (((descPochhammer ℝ k).eval (x-y) / (k.factorial : ℝ)) * FucciStanfill.generalizedBernoulli k (x-y+1) x : ℝ)\n\nnoncomputable def FucciStanfill.scriptE (j : ℕ) (y : ℝ) : Polynomial ℂ :=\n  if j = 0 then 1 else Polynomial.C (FucciStanfill.E j y / 2) * Polynomial.X\n\nnoncomputable def FucciStanfill.P (k : ℕ) (y : ℝ) : Polynomial ℂ :=\n  if k = 0 then 1 else ∑ j ∈ Finset.range (k+1),\n    4^(k-j) * FucciStanfill.scriptE j y * Polynomial.C (FucciStanfill.G (2*(k-j)) (1-y) y)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m\\in\\mathbb N_0$ for which $lp+kq=m$ has a solution $(l,k)\\in\\mathbb N_0^2$, put $k_m=\\max\\{k\\in\\mathbb N_0:\\exists l\\in\\mathbb N_0,\\ lp+kq=m\\}$.",
+      "id": "admissible-indices-and-order",
+      "lean_fragment": "noncomputable def FucciStanfill.admissible (p q m : ℕ) : Prop := ∃ l k : ℕ, l*p+k*q=m\n\nnoncomputable def FucciStanfill.order (p q m : ℕ) : ℕ := sSup {k : ℕ | ∃ l : ℕ, l*p+k*q=m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "complex coefficient $g_{m,j}(p/q,\\beta)$ of (B.48) be nonzero for $0\\le j\\le k_m$?",
+      "id": "universal-nonvanishing",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ p q : ℕ, 0 < p → p < q → Nat.Coprime p q →\n  ∀ beta : ℝ, beta ∈ Set.Ioo 0 Real.pi → beta ≠ Real.pi/2 →\n  ∀ m j : ℕ, FucciStanfill.admissible p q m → j ≤ FucciStanfill.order p q m → FucciStanfill.g p q beta m j ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9d8ed0b04d50f2f5c57f9467cb1180215b2674b5",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition makes the rational parameters, admissible degrees, and full coefficient range explicit. It defines the coefficients through a formal logarithm and includes the already nonzero order-zero terms of Appendix B.",
+      "credit": "Guglielmo Fucci and Jonathan Stanfill posed the conjecture in Remark B.3 of arXiv:2411.17860v1. The Omega Institute’s TrureTuring project supplied the later formal refutation in the fixed PoschlTellerCoefficientVanishing.result declaration.",
+      "motivation": "In the rational Pöschl–Teller expansion, the constant coefficient contributes to candidate poles and the higher coefficients to logarithmic terms near s = -(m+p)/q. The conjecture concerns whether each of these coefficients survives.",
+      "statement": "Let $p,q$ be positive coprime integers with $p<q$, and let $\\beta\\in(0,\\pi)\\setminus\\{\\pi/2\\}$. For each $m\\in\\mathbb N_0$ for which $lp+kq=m$ has a solution $(l,k)\\in\\mathbb N_0^2$, put $k_m=\\max\\{k\\in\\mathbb N_0:\\exists l\\in\\mathbb N_0,\\ lp+kq=m\\}$. Must every complex coefficient $g_{m,j}(p/q,\\beta)$ of (B.48) be nonzero for $0\\le j\\le k_m$?",
+      "title": "Fucci–Stanfill conjecture on nonvanishing of Pöschl–Teller coefficients"
+    },
+    "zh": {
+      "contribution": "Lean 命题明确量化有理参数、允许的指标和完整的系数范围，通过形式对数定义所问系数，并纳入附录 B 中已知非零的零阶项。",
+      "credit": "Guglielmo Fucci 与 Jonathan Stanfill 在 arXiv:2411.17860v1 的 Remark B.3 提出猜想。The Omega Institute 的 TrureTuring 项目在固定声明 PoschlTellerCoefficientVanishing.result 中给出形式化否证。",
+      "motivation": "在 Pöschl–Teller 问题的有理参数展开中，常数系数进入候选极点项，高阶系数进入相应的对数项。猜想询问各项系数是否都非零。",
+      "statement": "设 $p,q$ 为互素正整数，$p<q$，且 $\\beta\\in(0,\\pi)\\setminus\\{\\pi/2\\}$。对每个使 $lp+kq=m$ 存在解 $(l,k)\\in\\mathbb N_0^2$ 的 $m\\in\\mathbb N_0$，令 $k_m=\\max\\{k\\in\\mathbb N_0:\\exists l\\in\\mathbb N_0,\\ lp+kq=m\\}$。式 (B.48) 的复系数 $g_{m,j}(p/q,\\beta)$ 是否对所有 $0\\le j\\le k_m$ 都非零？",
+      "title": "Fucci–Stanfill 的 Pöschl–Teller 系数非零猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-011410-32E6-FucciStanfillPoschlTellerNonvanishing",
+  "review_scope": {
+    "boundary_cases": "The midpoint pi/2 and the angle endpoints are excluded. Degree m = 0 gives j = 0 and Omega_0, and a degree with no admissibility witness imposes no condition.",
+    "correspondence": {
+      "conclusion": "For every admissible m and every natural j up to and including k_m, the specified complex coefficient is nonzero.",
+      "correspondence": "The formal substitution x = z^(-1/q) and the polynomial indeterminate for the denominator factor turn (B.39) and (B.48) into the two Lean coefficient operations.",
+      "definitions": "Use the appendix defining equations for generalized Bernoulli coefficients, C, E, P, Omega, the two coefficient extractions, and the maximum feasible index.",
+      "hypotheses": "Set mu = 0 and nu = p/q, with positive coprime p < q, beta strictly between zero and pi other than pi/2, and an admissible natural m.",
+      "reviewer": "site-review-b0PalDbZXQMx32jNCAZcsBSGQRlXOWT9p1qi1M55u3U",
+      "scope": "Equation (B.47) singles out the order-zero terms, which (B.44) and (B.45) express as nonzero multiples of powers of Omega_0 in the allowed angle range. Their inclusion is logically harmless.",
+      "source_statement": "Remark B.3 in arXiv:2411.17860v1, printed pp. 31–32, asks whether all g_{m,j}(p/q,beta) in (B.48) are nonzero for the parameters considered there."
+    },
+    "dependencies": "The target uses the two Mathlib imports for Bernoulli numbers and Gamma. The proof citation belongs to a separate solution file fixed to TrureTuring revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "domains": "The parameters and indices p, q, m, j, l and k use natural numbers, beta and nu are real, and the coefficient ring is complex polynomials in T.",
+    "nonvacuity": "The parameter tuple (p,q,beta) = (2,3,pi/4) is allowed. For m = 3 the pair (l,k) = (0,1) makes k_m = 1, and the interval includes j = 1.",
+    "preparer": "site-publication-9d8ed0b04d50f2f5c57f9467cb1180215b2674b5",
+    "reviewer": "site-review-b0PalDbZXQMx32jNCAZcsBSGQRlXOWT9p1qi1M55u3U",
+    "source_sha256": "d0f9798d7d35ab8b6b98bcde5081b8a58bd0ee3359dbbb9779b1156afaab38f7",
+    "target_digest": "eeb3efe4f129799913279e39368cb91da8945da616a1cd7ebc4501f85bd902f5"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Guglielmo Fucci",
+      "Jonathan Stanfill"
+    ],
+    "locator": "Appendix B, Remark B.3, printed pp. 31–32, beginning “We point out that proving” immediately after (B.48). See §3.1.1, pp. 17–18, for the range of β, and (B.39)–(B.45), pp. 30–31, for the index set and the order bound.",
+    "path": "README.md",
+    "prior_credit": "Fucci and Stanfill proposed universal coefficient nonvanishing in Remark B.3 of arXiv:2411.17860v1. The Omega Institute’s TrureTuring project formalized a counterexample in D5.S3.Analytic.SpectralZeta.PoschlTellerCoefficientVanishing.result at revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+    "revision": "9d8ed0b04d50f2f5c57f9467cb1180215b2674b5",
+    "sha256": "d0f9798d7d35ab8b6b98bcde5081b8a58bd0ee3359dbbb9779b1156afaab38f7"
+  },
+  "source_digest": "d0f9798d7d35ab8b6b98bcde5081b8a58bd0ee3359dbbb9779b1156afaab38f7",
+  "sources": {
+    "README.md": {
+      "sha256": "d0f9798d7d35ab8b6b98bcde5081b8a58bd0ee3359dbbb9779b1156afaab38f7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Bernoulli\nimport Mathlib.Analysis.SpecialFunctions.Gamma.Basic\n\nopen scoped BigOperators\n\nnoncomputable def FucciStanfill.bernoulliPower (a : ℝ) : PowerSeries ℝ :=\n  PowerSeries.mk fun n => ∑ k ∈ Finset.range (n + 1),\n    ((descPochhammer ℝ k).eval a / (k.factorial : ℝ)) *\n      PowerSeries.coeff n ((bernoulliPowerSeries ℝ - 1) ^ k)\n\n/-- Generating series for the generalized Bernoulli polynomials in (B.5). -/\nnoncomputable def FucciStanfill.generalizedBernoulliSeries (a x : ℝ) : PowerSeries ℝ :=\n  FucciStanfill.bernoulliPower a * PowerSeries.rescale x (PowerSeries.exp ℝ)\n\nnoncomputable def FucciStanfill.generalizedBernoulli (n : ℕ) (a x : ℝ) : ℝ :=\n  (n.factorial : ℝ) * PowerSeries.coeff n (FucciStanfill.generalizedBernoulliSeries a x)\n\nnoncomputable def FucciStanfill.C (m : ℕ) (y : ℝ) : ℂ :=\n  ∑ j ∈ Finset.range m, ((2*m-1).choose (2*j) : ℂ) *\n    (2^(2*m) * (y : ℂ)^(2*j) / (m-j : ℕ)) * (bernoulli (2*(m-j)) : ℂ)\n\nnoncomputable def FucciStanfill.E (k : ℕ) (y : ℝ) : ℂ :=\n  2*(2*(y : ℂ))^(2*k-1) - (2*(y : ℂ))^(2*k) / (k : ℂ) - FucciStanfill.C k y\n\nnoncomputable def FucciStanfill.G (k : ℕ) (x y : ℝ) : ℂ :=\n  (((descPochhammer ℝ k).eval (x-y) / (k.factorial : ℝ)) * FucciStanfill.generalizedBernoulli k (x-y+1) x : ℝ)\n\nnoncomputable def FucciStanfill.scriptE (j : ℕ) (y : ℝ) : Polynomial ℂ :=\n  if j = 0 then 1 else Polynomial.C (FucciStanfill.E j y / 2) * Polynomial.X\n\nnoncomputable def FucciStanfill.P (k : ℕ) (y : ℝ) : Polynomial ℂ :=\n  if k = 0 then 1 else ∑ j ∈ Finset.range (k+1),\n    4^(k-j) * FucciStanfill.scriptE j y * Polynomial.C (FucciStanfill.G (2*(k-j)) (1-y) y)\n\nnoncomputable def FucciStanfill.Omega0 (nu beta : ℝ) : ℂ :=\n  (Real.rpow 2 (2*nu-1) : ℂ) * Complex.Gamma (1+(nu : ℂ)) /\n    Complex.Gamma (-(nu : ℂ)) * (Real.cot beta : ℂ) *\n    Complex.exp (Complex.I * (Real.pi : ℂ) * (nu : ℂ))\n\nnoncomputable def FucciStanfill.Pbar (nu beta : ℝ) (k : ℕ) : Polynomial ℂ :=\n  Polynomial.C (FucciStanfill.Omega0 nu beta) * FucciStanfill.P k ((1+nu)/2)\n\nnoncomputable def FucciStanfill.Omega (nu beta : ℝ) : ℕ → Polynomial ℂ\n  | 0 => Polynomial.C (FucciStanfill.Omega0 nu beta)\n  | k+1 => FucciStanfill.Pbar nu beta (k+1) - ∑ l : Fin (k+1),\n      FucciStanfill.P (k+1-l.val) ((1-nu)/2) * FucciStanfill.Omega nu beta l.val\ntermination_by k => k\n\nnoncomputable def FucciStanfill.sparseSeries {R : Type*} [Semiring R] (p q : ℕ) (A : ℕ → R) : PowerSeries R :=\n  by\n    classical\n    exact PowerSeries.mk fun d => if h : ∃ k, d = p+k*q then A h.choose else 0\n\nnoncomputable def FucciStanfill.W (p q : ℕ) (beta : ℝ) : PowerSeries (Polynomial ℂ) :=\n  FucciStanfill.sparseSeries p q (FucciStanfill.Omega ((p : ℝ)/q) beta)\n\nnoncomputable def FucciStanfill.logOnePlus (w : PowerSeries (Polynomial ℂ)) : PowerSeries (Polynomial ℂ) :=\n  PowerSeries.mk fun d => ∑ n ∈ Finset.Icc 1 d,\n    (((-1 : ℂ)^(n+1)/(n : ℂ)) • PowerSeries.coeff d (w^n))\n\n/-- The coefficient of degree m+p in the formal logarithm (B.32), (B.39). -/\nnoncomputable def FucciStanfill.S (p q : ℕ) (beta : ℝ) (m : ℕ) : Polynomial ℂ :=\n  PowerSeries.coeff (m+p) (FucciStanfill.logOnePlus (FucciStanfill.W p q beta))\n\nnoncomputable def FucciStanfill.g (p q : ℕ) (beta : ℝ) (m j : ℕ) : ℂ := (FucciStanfill.S p q beta m).coeff j\n\nnoncomputable def FucciStanfill.admissible (p q m : ℕ) : Prop := ∃ l k : ℕ, l*p+k*q=m\n\nnoncomputable def FucciStanfill.order (p q m : ℕ) : ℕ := sSup {k : ℕ | ∃ l : ℕ, l*p+k*q=m}\n\n/-- Fucci and Stanfill, arXiv:2411.17860v1, Remark B.3, pp. 31–32. -/\ndef wishpool_target_prop : Prop := ∀ p q : ℕ, 0 < p → p < q → Nat.Coprime p q →\n  ∀ beta : ℝ, beta ∈ Set.Ioo 0 Real.pi → beta ≠ Real.pi/2 →\n  ∀ m j : ℕ, FucciStanfill.admissible p q m → j ≤ FucciStanfill.order p q m → FucciStanfill.g p q beta m j ≠ 0\n",
+    "state": "preparing",
+    "target_digest": "eeb3efe4f129799913279e39368cb91da8945da616a1cd7ebc4501f85bd902f5"
+  },
+  "target_id": "proposition"
+}
