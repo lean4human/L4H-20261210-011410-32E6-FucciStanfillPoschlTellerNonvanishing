@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The strict inequalities exclude both rational endpoints and the angle endpoints, and beta = pi/2 is explicitly removed.",
+      "clause": "parameter-domain",
+      "conclusion": "Each such triple supplies a parameter instance of the nonvanishing obligation over the admissible indices.",
+      "definitions": "The fractions in the formulas use the real quotient of the natural numerator and the natural denominator.",
+      "dependencies": "Appendix B.3 and (B.31) supply the rational regime, with the angle range in Sections 3.1.1 and 3.1.2.",
+      "hypotheses": "The hypotheses give 0 < p < q, Nat.Coprime p q, and beta in the open interval from 0 to pi with pi/2 deleted.",
+      "nonvacuity": "For example p = 2, q = 3 and beta = pi/4 satisfy all of the parameter constraints.",
+      "quantifiers": "The claim universally quantifies the two natural-number inputs first and the real boundary angle next.",
+      "scope_and_credit": "Fucci and Stanfill pose the claim in Remark B.3 for the coefficients of the mu = 0 characteristic expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The k = 0 term uses the empty falling product, 0 factorial equal to one, and the constant generalized Bernoulli coefficient one.",
+      "clause": "bernoulli-and-gamma-ratio-coefficients",
+      "conclusion": "Multiplication by n factorial recovers the generalized Bernoulli polynomial before G multiplies it by the indicated generalized binomial.",
+      "definitions": "The falling factorial divided by the factorial implements the generalized binomial coefficient, and rescaling exp gives the factor exp(ut).",
+      "dependencies": "Equation (B.5) refers to the generalized Bernoulli convention in DLMF Section 24.16(i). Lean uses the Mathlib Bernoulli power series.",
+      "hypotheses": "The formal series t/(exp(t)-1) has constant coefficient one, making its real binomial power coefficientwise well defined.",
+      "nonvacuity": "The definition already gives G at order zero, a term that occurs at the last summand in the definition of the polynomial P.",
+      "quantifiers": "The series defines each natural-index generalized Bernoulli polynomial for real arguments, and G uses the same natural order.",
+      "scope_and_credit": "These are the coefficient definitions of Appendix B.1, with u in the manuscript corresponding to x in the source and Lean definition G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower boundary m = 1 gives exactly the h = 0 term, and the zero index of scriptE is handled by a separate constant.",
+      "clause": "ordinary-bernoulli-c-and-e",
+      "conclusion": "The identity for E subtracts both (2y) to power 2k divided by k and the complete C coefficient from its first term.",
+      "definitions": "The finite sum ranges over h from zero to m minus one and uses B at even index 2(m-h), with j as the Lean summation variable.",
+      "dependencies": "Equations (B.14) and (B.17) supply the two formulas, and Mathlib supplies natural binomial coefficients and Bernoulli numbers.",
+      "hypotheses": "Because h < m and k is positive, the denominators m-h and k are positive and the natural exponent 2k-1 is exact.",
+      "nonvacuity": "At m = 1 the sum contains B_2 and contributes to E_1, so the positive-index definitions are used at the first order.",
+      "quantifiers": "The source uses C at each positive natural index m and E at each positive natural index k.",
+      "scope_and_credit": "The manuscript follows the general formulas in Fucci and Stanfill Appendix B.2 for the coefficients in the digamma expansion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j = k the G index and the exponent of 4 are zero. At j = 0 the summand uses the constant scriptE_0.",
+      "clause": "polynomials-in-t",
+      "conclusion": "The sum for P uses G evaluated at 1-y and y in that order, and P at order zero equals the constant one.",
+      "definitions": "The indeterminate T becomes Polynomial.X, scriptE has a half factor at positive index, and G is inserted as a constant polynomial.",
+      "dependencies": "Equations (B.19) and (B.20) use G from (B.5) and E from (B.17). Polynomial addition and multiplication carry the dependence on T.",
+      "hypotheses": "The E formula is used only for j positive. The factor 4 to power k-j and G at index 2(k-j) use the same nonnegative difference.",
+      "nonvacuity": "For k = 1 both end terms occur. The j = 1 term supplies the first possible coefficient of T.",
+      "quantifiers": "The polynomial families include order zero and all positive natural orders, with the finite P sum running from j = 0 to j = k.",
+      "scope_and_credit": "The manuscript and Lean implement the general defining equations of Fucci and Stanfill, with the discrepancy in the example (B.21) recorded separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the recurrence is replaced by the constant polynomial Omega_0. At k = 1 the subtractive sum includes just l = 0.",
+      "clause": "omega-recurrence",
+      "conclusion": "Pbar inserts the constant Omega_0 at y_+, and the recurrence subtracts the sum of P at y_- times the earlier Omega terms.",
+      "definitions": "The base coefficient uses a real power of two cast to the complex numbers, the stated Gamma quotient, cotangent and the phase exp(i pi nu).",
+      "dependencies": "Equations (B.24) through (B.26) fix the Gamma arguments, powers, phase, half shifts and recurrence over Fin of the positive index.",
+      "hypotheses": "The positive rational quotient lies strictly between zero and one. The permitted beta interval and deleted midpoint give nonzero cotangent.",
+      "nonvacuity": "For the permitted parameters the Gamma factors have finite nonzero values and Omega_0 is nonzero, enabling the order-zero terms.",
+      "quantifiers": "For each allowed real quotient nu and real beta, Omega is defined at every natural index and recurs over all smaller indices.",
+      "scope_and_credit": "These are the Fucci and Stanfill coefficients for the rational expansion with the nonexceptional value of beta.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a degree d the contribution from a logarithmic power n > d vanishes because W has positive order, which justifies the upper limit d.",
+      "clause": "formal-logarithm-and-extraction",
+      "conclusion": "The coefficient of x^(m+p) in log(1+W) is S_m, whose T^j coefficient is the complex number g used by the proposition.",
+      "definitions": "The substitution x = z^(-1/q) gives each input term degree p+kq. The coefficient ring is complex polynomials in T.",
+      "dependencies": "Equations (B.32) and (B.39) supply the exponents and the logarithmic Taylor coefficients (-1)^(n+1)/n.",
+      "hypotheses": "The hypothesis q > 0 makes the sparse degree witness unique and p > 0 makes the formal logarithm of one plus W well defined.",
+      "nonvacuity": "At m = 0 the coefficient reduces to Omega_0. All admissible degrees have at least one contributing index in the expansion.",
+      "quantifiers": "For every m and j in the target the first coefficient extraction is at series degree m+p and the second at polynomial degree j.",
+      "scope_and_credit": "The formal coefficient extraction captures the appendix conjecture and leaves analytic continuation of the spectral zeta function to a separate question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At alpha = 0 the source factor specializes to zero and evaluation keeps the constant term, while the formal coefficient family remains defined.",
+      "clause": "logarithmic-factor-and-coefficient-independence",
+      "conclusion": "Extracting a coefficient of that indeterminate produces the g in (B.48), independent of the values later substituted for the factor.",
+      "definitions": "The factor is sin(alpha) over the sum of minus cos(alpha) and sin(alpha) times gamma_E + ln(z^(1/2)) - ln 2 - i pi/2.",
+      "dependencies": "Equations (B.20), (B.40) and (B.48) share the same factor. Lean resolves the coefficients through scriptE, S and Polynomial.coeff.",
+      "hypotheses": "The source uses this factor in the asymptotic display. Lean treats its role as a formal indeterminate through Polynomial.X.",
+      "nonvacuity": "The coefficients of the first logarithmic order and the constant order both make sense before choosing alpha or an asymptotic z.",
+      "quantifiers": "The coefficient functions depend on p, q, beta, m and j. Neither alpha nor the asymptotic variable z is an input to g.",
+      "scope_and_credit": "The manuscript records the analytic expression as the interpretation of the formal variable used for the Fucci and Stanfill coefficient obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The check uses B_2 = 1/6 at the lower limit m = k = 1. Each of the two linear-in-T coefficients is symmetric under y mapped to 1-y.",
+      "clause": "defining-convention",
+      "conclusion": "The coefficient printed in (B.21) is -2y^2 + 2y + 1/3, so the recorded difference of printed minus defined is exactly 2/3.",
+      "definitions": "In order one the defining formula is E_1/2 for the coefficient of T since G_0 = 1, giving -2y^2 + 2y - 1/3.",
+      "dependencies": "The appendix general definitions and the explicitly printed P_1 in (B.21) supply both compared coefficients.",
+      "hypotheses": "The manuscript explicitly uses (B.14), (B.17) and (B.19) through (B.20) as the defining convention carried by the frozen target.",
+      "nonvacuity": "The first-order coefficient is used at y_+ and y_- in the recurrence for Omega_1, so this convention is relevant to the cited witness.",
+      "quantifiers": "The general formulas define P for every natural index, and the discrepancy recorded in the manuscript concerns the example at index one.",
+      "scope_and_credit": "Fucci and Stanfill supply the coefficient convention. The frozen Lean definitions follow their general formulas and match the cited TrureTuring claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 0 there is only the pair (0,0). Nonadmissible values such as 0 < m < p generate no proof obligation.",
+      "clause": "admissible-indices-and-order",
+      "conclusion": "Admissibility and the order bound select exactly the candidate polynomial coefficients of each eligible degree, including the top index.",
+      "definitions": "The maximum k_m is represented by sSup of feasible k. Every feasible k has kq <= m and the set has a member by admissibility.",
+      "dependencies": "Equations (B.41) through (B.43) give l = n-1 and lp+kq = m. The paragraph before (B.45) gives the order bound.",
+      "hypotheses": "The target tests only admissible m and only natural j at or below the maximum, so the index condition is the closed range 0 <= j <= k_m.",
+      "nonvacuity": "At m = q the pair (0,1) is feasible and the bound kq <= m forces k_m = 1, so j = 1 is included.",
+      "quantifiers": "The output degree m is a natural number and the admissibility predicate asks for a pair of nonnegative natural witnesses l and k.",
+      "scope_and_credit": "The finite numerical bound precedes any actual vanishing test. Equations (B.44) and (B.45) also supply the origin of the order-zero indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The expanded target also includes the order-zero terms from (B.44) and (B.45), which are nonzero by the stated angle range and Omega_0 formula.",
+      "clause": "universal-nonvanishing",
+      "conclusion": "The Lean target states that all the selected coefficients are nonzero, which is the affirmative direction of the question in Remark B.3.",
+      "definitions": "The conclusion uses FucciStanfill.g over the complex numbers, and its comparison with zero is a nonvanishing statement.",
+      "dependencies": "Remark B.3 and (B.48) fix the affirmative statement. The fixed upstream result separately supplies a proof of its negation.",
+      "hypotheses": "The order restriction is applied after admissibility, with the same Beta interval and rational conditions as in the other clauses.",
+      "nonvacuity": "The cited tuple (2,3,pi/4,3,1) is admitted by the index and angle restrictions and lies in the final sum of (B.47).",
+      "quantifiers": "The proposition asks for every eligible p, q, beta, m and j, with successive implications making each domain restriction explicit.",
+      "scope_and_credit": "Fucci and Stanfill are the proposers. The Omega Institute TrureTuring result refutes their universal coefficient assertion at the recorded witness.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e54b47f64010afae09a3cce812c5eb9b52d0a764ffcc0c45e991589ec38f7860",
+  "repository": "lean4human/L4H-20261210-011410-32E6-FucciStanfillPoschlTellerNonvanishing",
+  "reviewer_operation": "site-review-b0PalDbZXQMx32jNCAZcsBSGQRlXOWT9p1qi1M55u3U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete coefficient question in Remark B.3 is covered by the parameter domain, the defining equations from Appendix B, the coefficient extractions in (B.32), (B.39) and (B.48), and the admissible indices from (B.41) through (B.45). The finite maximum k_m marks the full candidate coefficient range even when the highest coefficient vanishes. The frozen proposition includes the order-zero terms, which (B.44) and (B.45) give as nonzero multiples of positive powers of Omega_0. Omega_0 is nonzero for the specified parameters by (B.26). The same witness refutes the family in the last sum of (B.47). The singularities and possible cancellations in Section 3 and the endpoint question in Section 5 are separate mathematical obligations.",
+  "source_digest": "d0f9798d7d35ab8b6b98bcde5081b8a58bd0ee3359dbbb9779b1156afaab38f7",
+  "target_id": "proposition"
+}
