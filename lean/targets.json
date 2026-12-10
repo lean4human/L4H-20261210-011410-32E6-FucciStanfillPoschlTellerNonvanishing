@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-011410-32E6-FucciStanfillPoschlTellerNonvanishing",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p,q$ be positive coprime integers with $p<q$, and let $\\beta\\in(0,\\pi)\\setminus\\{\\pi/2\\}$. For each $m\\in\\mathbb N_0$ for which $lp+kq=m$ has a solution $(l,k)\\in\\mathbb N_0^2$, put $k_m=\\max\\{k\\in\\mathbb N_0:\\exists l\\in\\mathbb N_0,\\ lp+kq=m\\}$. Must every complex coefficient $g_{m,j}(p/q,\\beta)$ of (B.48) be nonzero for $0\\le j\\le k_m$?",
+          "title": "Fucci–Stanfill conjecture on nonvanishing of Pöschl–Teller coefficients",
+          "value": "In (3.15)–(3.17), $g_{m,0}$ governs candidate pole terms and the $g_{m,j}$ with $j\\ge1$ enter the logarithmic branch terms of the spectral zeta function at $s=-(m+p)/q$. The conjecture tests the coefficient nonvanishing used in the generic analysis of §§3.1.1–3.1.2."
+        },
+        "zh": {
+          "statement": "设 $p,q$ 为互素正整数，$p<q$，且 $\\beta\\in(0,\\pi)\\setminus\\{\\pi/2\\}$。对每个使 $lp+kq=m$ 存在解 $(l,k)\\in\\mathbb N_0^2$ 的 $m\\in\\mathbb N_0$，令 $k_m=\\max\\{k\\in\\mathbb N_0:\\exists l\\in\\mathbb N_0,\\ lp+kq=m\\}$。式 (B.48) 的复系数 $g_{m,j}(p/q,\\beta)$ 是否对所有 $0\\le j\\le k_m$ 都非零？",
+          "title": "Fucci–Stanfill 的 Pöschl–Teller 系数非零猜想",
+          "value": "在式 (3.15)–(3.17) 中，$g_{m,0}$ 决定谱 ζ 函数在 $s=-(m+p)/q$ 处的候选极点项，$j\\ge1$ 的 $g_{m,j}$ 则进入对数分支项。该猜想检验第 3.1.1–3.1.2 节分析一般情形时所用的系数非零条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Guglielmo Fucci",
+          "Jonathan Stanfill"
+        ],
+        "locator": "Appendix B, Remark B.3, printed pp. 31–32, beginning “We point out that proving” immediately after (B.48). See §3.1.1, pp. 17–18, for the range of β, and (B.39)–(B.45), pp. 30–31, for the index set and the order bound.",
+        "path": "README.md",
+        "prior_credit": "Fucci and Stanfill proposed universal coefficient nonvanishing in Remark B.3 of arXiv:2411.17860v1. The Omega Institute’s TrureTuring project formalized a counterexample in D5.S3.Analytic.SpectralZeta.PoschlTellerCoefficientVanishing.result at revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "revision": "9d8ed0b04d50f2f5c57f9467cb1180215b2674b5",
+        "sha256": "d0f9798d7d35ab8b6b98bcde5081b8a58bd0ee3359dbbb9779b1156afaab38f7"
+      },
+      "state": "preparing",
+      "target_digest": "eeb3efe4f129799913279e39368cb91da8945da616a1cd7ebc4501f85bd902f5"
+    }
+  }
 }
