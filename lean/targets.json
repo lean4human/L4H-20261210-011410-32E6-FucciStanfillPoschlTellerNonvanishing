@@ -24,6 +24,30 @@
           "value": "在式 (3.15)–(3.17) 中，$g_{m,0}$ 决定谱 ζ 函数在 $s=-(m+p)/q$ 处的候选极点项，$j\\ge1$ 的 $g_{m,j}$ 则进入对数分支项。该猜想检验第 3.1.1–3.1.2 节分析一般情形时所用的系数非零条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The midpoint pi/2 and the angle endpoints are excluded. Degree m = 0 gives j = 0 and Omega_0, and a degree with no admissibility witness imposes no condition.",
+        "correspondence": {
+          "conclusion": "For every admissible m and every natural j up to and including k_m, the specified complex coefficient is nonzero.",
+          "correspondence": "The formal substitution x = z^(-1/q) and the polynomial indeterminate for the denominator factor turn (B.39) and (B.48) into the two Lean coefficient operations.",
+          "definitions": "Use the appendix defining equations for generalized Bernoulli coefficients, C, E, P, Omega, the two coefficient extractions, and the maximum feasible index.",
+          "hypotheses": "Set mu = 0 and nu = p/q, with positive coprime p < q, beta strictly between zero and pi other than pi/2, and an admissible natural m.",
+          "reviewer": "site-review-b0PalDbZXQMx32jNCAZcsBSGQRlXOWT9p1qi1M55u3U",
+          "scope": "Equation (B.47) singles out the order-zero terms, which (B.44) and (B.45) express as nonzero multiples of powers of Omega_0 in the allowed angle range. Their inclusion is logically harmless.",
+          "source_statement": "Remark B.3 in arXiv:2411.17860v1, printed pp. 31–32, asks whether all g_{m,j}(p/q,beta) in (B.48) are nonzero for the parameters considered there."
+        },
+        "dependencies": "The target uses the two Mathlib imports for Bernoulli numbers and Gamma. The proof citation belongs to a separate solution file fixed to TrureTuring revision 127a4c4469f9961df7d842b65d95551a569210a7.",
+        "domains": "The parameters and indices p, q, m, j, l and k use natural numbers, beta and nu are real, and the coefficient ring is complex polynomials in T.",
+        "evidence": {
+          "audit_sha256": "58230d1397cd4d739fb41d827c0c9288be5f4574c8e31f048e8a39a95f8a439a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e54b47f64010afae09a3cce812c5eb9b52d0a764ffcc0c45e991589ec38f7860"
+        },
+        "nonvacuity": "The parameter tuple (p,q,beta) = (2,3,pi/4) is allowed. For m = 3 the pair (l,k) = (0,1) makes k_m = 1, and the interval includes j = 1.",
+        "preparer": "site-publication-9d8ed0b04d50f2f5c57f9467cb1180215b2674b5",
+        "reviewer": "site-review-b0PalDbZXQMx32jNCAZcsBSGQRlXOWT9p1qi1M55u3U",
+        "source_sha256": "d0f9798d7d35ab8b6b98bcde5081b8a58bd0ee3359dbbb9779b1156afaab38f7",
+        "target_digest": "eeb3efe4f129799913279e39368cb91da8945da616a1cd7ebc4501f85bd902f5"
+      },
       "source": {
         "authors": [
           "Guglielmo Fucci",
@@ -35,7 +59,7 @@
         "revision": "9d8ed0b04d50f2f5c57f9467cb1180215b2674b5",
         "sha256": "d0f9798d7d35ab8b6b98bcde5081b8a58bd0ee3359dbbb9779b1156afaab38f7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eeb3efe4f129799913279e39368cb91da8945da616a1cd7ebc4501f85bd902f5"
     }
   }
